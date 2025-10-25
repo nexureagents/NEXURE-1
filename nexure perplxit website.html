@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexure Agents — Automate Your Business with AI</title>
+    <meta name="description" content="AI automation agency specializing in AI receptionists, Gmail automation, inventory management, and custom workflow bots for small businesses.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
+    <style>
+        :root {
+            --color-navy: #0f172a;
+            --color-navy-light: #1e293b;
+            --color-navy-lighter: #334155;
+            --color-accent: #00e6a8;
+            --color-accent-dark: #00b386;
+            --color-blue: #1E40AF;
+            --color-blue-light: #3b82f6;
+            --color-white: #ffffff;
+            --color-gray-100: #f1f5f9;
+            --color-gray-200: #e2e8f0;
+            --color-gray-300: #cbd5e1;
+            --color-gray-400: #94a3b8;
+            --color-gray-600: #475569;
+            --color-gray-800: #1e293b;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--color-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--color-gray-300);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .btn-demo {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-blue-light) 100%);
+            color: var(--color-navy);
+            padding: 0.625rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 230, 168, 0.3);
+        }
+
+        .btn-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 230, 168, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--color-gray-300);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-blue-light) 100%);
+            color: var(--color-navy);
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 230, 168, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 230, 168, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white);
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--color-accent);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 230, 168, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-illustration {
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.2) 0%, rgba(0, 230, 168, 0.2) 100%);
+            border-radius: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 20px 60px rgba(0, 230, 168, 0.3);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-white);
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--color-gray-300);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-accent);
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .about-features li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--color-gray-300);
+        }
+
+        .about-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 230, 168, 0.2);
+            border-color: var(--color-accent);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-white);
+        }
+
+        .service-card p {
+            color: var(--color-gray-300);
+            line-height: 1.6;
+        }
+
+        /* Case Studies Section */
+        .case-studies {
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 2rem;
+            padding: 4rem 2rem;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .case-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+
+        .case-metric {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .case-description {
+            color: var(--color-gray-300);
+            margin-bottom: 1.5rem;
+        }
+
+        .case-testimonial {
+            font-style: italic;
+            color: var(--color-gray-400);
+            border-left: 3px solid var(--color-accent);
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-accent);
+            box-shadow: 0 20px 40px rgba(0, 230, 168, 0.2);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-accent);
+            background: rgba(0, 230, 168, 0.05);
+        }
+
+        .pricing-tier {
+            font-size: 1.25rem;
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-period {
+            color: var(--color-gray-400);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            color: var(--color-gray-300);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-gray-300);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            color: var(--color-white);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(0, 230, 168, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-message {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .form-message.success {
+            background: rgba(0, 230, 168, 0.1);
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        .form-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-white);
+        }
+
+        .footer-brand p {
+            color: var(--color-gray-400);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--color-gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--color-gray-400);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 6rem 1.5rem 3rem;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-ctas {
+                justify-content: center;
+            }
+
+            .hero-illustration {
+                height: 300px;
+                font-size: 5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+           <a href="#" class="logo flex items-center gap-2">
+  <img src="C:\Users\somra\Downloads\buisness\black_logo-removebg-preview.png" 
+       alt="Nexure Agents Logo" 
+       style="height:45px; width:auto;">
+  <span style="color:white; font-weight:600; font-size:1.2rem;">NEXURE AGENTS</span>
+</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#cases">Case Studies</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn-demo">Get Demo</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Automate. Accelerate. Dominate.</h1>
+            <p>We build AI systems that handle your emails, bookings, and inventory — so you can focus on growth.</p>
+            <div class="hero-ctas">
+                <a href="#contact" class="btn-primary">Book a Free Demo</a>
+                <a href="#services" class="btn-secondary">Explore Services</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-illustration">🚀</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Your AI Automation Partner</h3>
+                <p>At Nexure Agents, we specialize in building custom AI solutions that transform how small businesses operate. Our intelligent automation systems work 24/7 to handle routine tasks, respond to customers, and manage your operations.</p>
+                <ul class="about-features">
+                    <li>Lightning-fast implementation and deployment</li>
+                    <li>24/7 automated customer engagement</li>
+                    <li>Custom AI solutions tailored to your business</li>
+                    <li>Proven ROI with measurable results</li>
+                </ul>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-illustration">💼</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header">
+            <h2>What We Automate</h2>
+            <p>Comprehensive AI solutions designed to streamline your business operations</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📧</div>
+                <h3>Gmail Auto-Responder</h3>
+                <p>Intelligent email automation that responds to customer inquiries instantly, categorizes messages, and ensures no lead goes unnoticed.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☎️</div>
+                <h3>AI Receptionist</h3>
+                <p>Smart virtual receptionist that answers calls, books appointments, and handles customer service 24/7 with natural conversation.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Smart Inventory Tracker</h3>
+                <p>Automated inventory management system that tracks stock levels, predicts demand, and reorders supplies automatically.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎬</div>
+                <h3>YouTube Shorts Creator</h3>
+                <p>AI-powered content generation that creates engaging YouTube Shorts automatically from your existing content and brand voice.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Lead Generation Bot</h3>
+                <p>Intelligent lead capture and qualification system that identifies prospects, engages them, and routes qualified leads to your team.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>Custom Workflow Bots</h3>
+                <p>Tailored automation solutions for your unique business processes, integrating with your existing tools and systems.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="cases">
+        <div class="section-header">
+            <h2>Real Results for Real Businesses</h2>
+            <p>See how we've helped businesses like yours save time and increase efficiency</p>
+        </div>
+        <div class="case-studies">
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-metric">80%</div>
+                    <div class="case-description">Reduction in email response time for a dental clinic with 200+ daily inquiries</div>
+                    <div class="case-testimonial">"Nexure's AI receptionist transformed our patient experience. We never miss an appointment request anymore!" — Dr. Sarah M.</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-metric">30+ hrs</div>
+                    <div class="case-description">Weekly time saved for an e-commerce store using automated inventory management</div>
+                    <div class="case-testimonial">"The inventory system pays for itself. No more stockouts or over-ordering. It's like having a dedicated manager." — James R.</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-metric">3x</div>
+                    <div class="case-description">Lead conversion increase for a consulting firm using AI-powered lead qualification</div>
+                    <div class="case-testimonial">"Our sales team now focuses only on qualified leads. The AI bot does all the initial screening perfectly." — Maria K.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="section-header">
+            <h2>Simple, Transparent Pricing</h2>
+            <p>Choose the plan that fits your clinic needs</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-tier">T1 – WP Bot Only</div>
+                <div class="pricing-amount">$1,499</div>
+                <div class="pricing-period">per month</div>
+                <div style="font-size: 0.875rem; color: var(--color-gray-400); margin-bottom: 1.5rem;">One-time setup: $5,500</div>
+                <div style="font-style: italic; color: var(--color-accent); margin-bottom: 1.5rem; font-size: 0.95rem;">"Cheaper than a part-time receptionist"</div>
+                <ul class="pricing-features">
+                    <li>WhatsApp Appointment Bot</li>
+                    <li>Automated Reminders (reduce no-shows 40%)</li>
+                    <li>FAQ Handling</li>
+                    <li>Patient Data Collection</li>
+                    <li>Custom Branding &amp; Templates</li>
+                </ul>
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--color-gray-400); font-size: 0.875rem;">
+                    Ideal for clinics &lt;5 staff
+                </div>
+                <a href="#contact" class="btn-primary" style="margin-top: 1rem;">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-tier">T2 – WP Bot + Voice Agent</div>
+                <div class="pricing-amount">$2,199</div>
+                <div class="pricing-period">per month</div>
+                <div style="font-size: 0.875rem; color: var(--color-gray-400); margin-bottom: 1.5rem;">One-time setup: $7,500</div>
+                <div style="font-style: italic; color: var(--color-accent); margin-bottom: 1.5rem; font-size: 0.95rem;">"Replace your full front desk"</div>
+                <ul class="pricing-features">
+                    <li>All T1 features</li>
+                    <li>AI Voice Receptionist</li>
+                    <li>Answers calls, books, reschedules</li>
+                    <li>Human Call Transfer</li>
+                    <li>Pass calls to live staff instantly</li>
+                </ul>
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--color-gray-400); font-size: 0.875rem;">
+                    Ideal for clinics 5–15 staff
+                </div>
+                <a href="#contact" class="btn-primary" style="margin-top: 1rem;">Most Popular</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-tier">T3 – Full Suite + Dashboard</div>
+                <div class="pricing-amount">$2,699</div>
+                <div class="pricing-period">per month</div>
+                <div style="font-size: 0.875rem; color: var(--color-gray-400); margin-bottom: 1.5rem;">One-time setup: $9,500</div>
+                <div style="font-style: italic; color: var(--color-accent); margin-bottom: 1.5rem; font-size: 0.95rem;">"Executive control &amp; analytics"</div>
+                <ul class="pricing-features">
+                    <li>All T2 features</li>
+                    <li>Multi-Location Handling</li>
+                    <li>Live Dashboard (real-time appointments)</li>
+                    <li>Analytics &amp; Reports</li>
+                    <li>Track calls, bookings, cancellations</li>
+                </ul>
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--color-gray-400); font-size: 0.875rem;">
+                    Ideal for multi-location / premium clinics
+                </div>
+                <a href="#contact" class="btn-primary" style="margin-top: 1rem;">Book Consultation</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-tier">Custom Enterprise</div>
+                <div class="pricing-amount">Custom</div>
+                <div class="pricing-period">tailored to your needs</div>
+                <div style="font-size: 0.875rem; color: var(--color-gray-400); margin-bottom: 1.5rem;">Setup fee: Custom quote</div>
+                <div style="font-style: italic; color: var(--color-accent); margin-bottom: 1.5rem; font-size: 0.95rem;">"Built for your unique requirements"</div>
+                <ul class="pricing-features">
+                    <li>All T3 features included</li>
+                    <li>Custom AI integrations</li>
+                    <li>Dedicated account manager</li>
+                    <li>Priority support &amp; SLA</li>
+                    <li>White-label options</li>
+                    <li>API access for custom workflows</li>
+                </ul>
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--color-gray-400); font-size: 0.875rem;">
+                    Ideal for enterprise healthcare networks
+                </div>
+                <a href="#contact" class="btn-primary" style="margin-top: 1rem;">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <h2>Let's Automate Your Business</h2>
+            <p>Ready to save time and scale faster? Get in touch with us today.</p>
+        </div>
+        <div class="contact-content">
+            <form id="contactForm">
+                <div id="formMessage"></div>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Tell us about your automation needs</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><a href="#" class="logo flex items-center gap-2">
+  <img src="C:\Users\somra\Downloads\buisness\black_logo-removebg-preview.png" 
+       alt="Nexure Agents Logo" 
+       style="height:45px; width:auto;">
+  <span style="color:white; font-weight:600; font-size:1.2rem;">NEXURE AGENTS</span>
+</a></h3>
+                <p>AI automation solutions that help small businesses scale faster and work smarter.</p>
+                <p>📧 nexureagents@gmail.com</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem; color: var(--color-white);">Quick Links</h4>
+                <div class="footer-links">
+                    <a href="#services">Services</a>
+                    <a href="#cases">Case Studies</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Nexure Agents. Built with ❤️ and deployed with precision.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        // Contact form handling
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                company: document.getElementById('company').value,
+                message: document.getElementById('message').value
+            };
+
+            // Simulate form submission (replace with actual API endpoint)
+            formMessage.className = 'form-message';
+            formMessage.textContent = 'Sending message...';
+            formMessage.style.display = 'block';
+
+            // Simulate API call delay
+            setTimeout(() => {
+                formMessage.className = 'form-message success';
+                formMessage.textContent = '✓ Message sent successfully! We\'ll get back to you within 24 hours.';
+                contactForm.reset();
+
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            }, 1500);
+
+            // To integrate with EmailJS, Formspree, or your Next.js API:
+            // 1. For EmailJS: Replace the setTimeout with emailjs.send() call
+            // 2. For Formspree: Change form action to https://formspree.io/f/YOUR_FORM_ID
+            // 3. For Next.js API: Use fetch('/api/contact', { method: 'POST', body: JSON.stringify(formData) })
+        });
+
+        // Smooth scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections and cards
+        document.querySelectorAll('section, .service-card, .case-card, .pricing-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
